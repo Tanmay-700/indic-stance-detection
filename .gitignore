@@ -1,0 +1,29 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Raw dataset files & temporary caches
+data/raw/
+*.tmp
+*.log
+*.zip
+
+# Transformer heavy checkpoints & weights (>100MB)
+outputs/*/best_checkpoint/
+models/checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.onnx
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

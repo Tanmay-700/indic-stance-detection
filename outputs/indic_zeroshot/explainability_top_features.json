@@ -1,0 +1,188 @@
+{
+  "Against": [
+    {
+      "feature": "word__no",
+      "weight": 1.2773
+    },
+    {
+      "feature": "word__not",
+      "weight": 1.2118
+    },
+    {
+      "feature": "word__warming",
+      "weight": 1.1614
+    },
+    {
+      "feature": "word__the economy",
+      "weight": 1.1486
+    },
+    {
+      "feature": "word__natural",
+      "weight": 1.0541
+    },
+    {
+      "feature": "word__global warming",
+      "weight": 1.0349
+    },
+    {
+      "feature": "word__data",
+      "weight": 0.9453
+    },
+    {
+      "feature": "word__by",
+      "weight": 0.9284
+    },
+    {
+      "feature": "word__is",
+      "weight": 0.9154
+    },
+    {
+      "feature": "char__ no",
+      "weight": 0.9102
+    },
+    {
+      "feature": "word__climate is",
+      "weight": 0.8884
+    },
+    {
+      "feature": "word__cooling",
+      "weight": 0.8521
+    },
+    {
+      "feature": "word__climate",
+      "weight": 0.8476
+    },
+    {
+      "feature": "word__been",
+      "weight": 0.8392
+    },
+    {
+      "feature": "word__regulations",
+      "weight": 0.8151
+    }
+  ],
+  "Favour": [
+    {
+      "feature": "word__we",
+      "weight": 1.4439
+    },
+    {
+      "feature": "word__extreme",
+      "weight": 0.7648
+    },
+    {
+      "feature": "word__planet",
+      "weight": 0.7367
+    },
+    {
+      "feature": "word__water",
+      "weight": 0.7299
+    },
+    {
+      "feature": "word__heat",
+      "weight": 0.7141
+    },
+    {
+      "feature": "word__worse",
+      "weight": 0.7085
+    },
+    {
+      "feature": "word__will",
+      "weight": 0.7057
+    },
+    {
+      "feature": "word__rain",
+      "weight": 0.6869
+    },
+    {
+      "feature": "word__use",
+      "weight": 0.6773
+    },
+    {
+      "feature": "word__is real",
+      "weight": 0.6694
+    },
+    {
+      "feature": "word__user",
+      "weight": 0.6664
+    },
+    {
+      "feature": "word__problem",
+      "weight": 0.6663
+    },
+    {
+      "feature": "char__ble",
+      "weight": 0.6641
+    },
+    {
+      "feature": "word__should",
+      "weight": 0.6572
+    },
+    {
+      "feature": "word__health",
+      "weight": 0.6515
+    }
+  ],
+  "None": [
+    {
+      "feature": "word__some",
+      "weight": 0.9105
+    },
+    {
+      "feature": "word__is happening",
+      "weight": 0.7164
+    },
+    {
+      "feature": "word__from the",
+      "weight": 0.7049
+    },
+    {
+      "feature": "word__caused by",
+      "weight": 0.694
+    },
+    {
+      "feature": "word__think",
+      "weight": 0.6395
+    },
+    {
+      "feature": "word__ice",
+      "weight": 0.6285
+    },
+    {
+      "feature": "word__like",
+      "weight": 0.6141
+    },
+    {
+      "feature": "word__scientists",
+      "weight": 0.6009
+    },
+    {
+      "feature": "word__age",
+      "weight": 0.5817
+    },
+    {
+      "feature": "word__of its",
+      "weight": 0.5502
+    },
+    {
+      "feature": "word__about",
+      "weight": 0.5492
+    },
+    {
+      "feature": "word__user",
+      "weight": 0.5361
+    },
+    {
+      "feature": "char__ts ",
+      "weight": 0.5267
+    },
+    {
+      "feature": "word__if the",
+      "weight": 0.5228
+    },
+    {
+      "feature": "char__ins",
+      "weight": 0.5107
+    }
+  ]
+}

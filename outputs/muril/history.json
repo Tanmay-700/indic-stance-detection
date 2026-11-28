@@ -1,0 +1,27 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.1044,
+    "val_macro_f1": 0.1997
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.1022,
+    "val_macro_f1": 0.1892
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.1017,
+    "val_macro_f1": 0.1997
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.1022,
+    "val_macro_f1": 0.1997
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.1021,
+    "val_macro_f1": 0.1997
+  }
+]

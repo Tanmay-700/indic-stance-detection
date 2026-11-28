@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+    <linearGradient id="inputGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="preprocGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="claimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="model1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="100%" stop-color="#fde68a" />
+    </linearGradient>
+    <linearGradient id="model2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0e7ff" />
+      <stop offset="100%" stop-color="#c7d2fe" />
+    </linearGradient>
+    <linearGradient id="model3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae8ff" />
+      <stop offset="100%" stop-color="#f5d0fe" />
+    </linearGradient>
+    <linearGradient id="ensembleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="100%" stop-color="#a7f3d0" />
+    </linearGradient>
+    <linearGradient id="outputGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <filter id="boxShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.05" />
+    </filter>
+
+    <!-- Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="40" y="25" width="1020" height="75" rx="14" fill="url(#headerGrad)" filter="url(#cardShadow)" />
+  <text x="550" y="58" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800" letter-spacing="0.3px">
+    Proposed Architecture: Indic Stance Detection via Localized Sequence-Pair Cross-Attention
+  </text>
+  <text x="550" y="82" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="600">
+    Target Claim: "Climate change and global warming is a serious concern." | Languages: Hindi (hi) &amp; Bengali (bn)
+  </text>
+
+  <!-- 1. INPUT STAGE -->
+  <g transform="translate(60, 130)">
+    <rect width="280" height="110" rx="12" fill="url(#inputGrad)" stroke="#cbd5e1" stroke-width="1.5" filter="url(#boxShadow)" />
+    <text x="20" y="30" font-size="14" font-weight="700" fill="#0f172a">1. Raw Social Input (x)</text>
+    <rect x="15" y="42" width="250" height="55" rx="6" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="25" y="62" font-size="11.5" font-family="monospace" fill="#334155">Hindi: "ग्लोबल वार्मिंग गंभीर संकट है"</text>
+    <text x="25" y="78" font-size="11.5" font-family="monospace" fill="#334155">Bengali: "জলবায়ু পরিবর্তন ভয়াবহ সংকট"</text>
+    <text x="25" y="92" font-size="10.5" fill="#64748b">Emojis: 🌍 🔥 | Code-Mixed Hinglish</text>
+  </g>
+
+  <!-- Arrow: Input -> Preprocessing -->
+  <path d="M 340 185 L 400 185" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- 2. PREPROCESSING & SCRIPT ROUTER -->
+  <g transform="translate(410, 130)">
+    <rect width="280" height="110" rx="12" fill="url(#preprocGrad)" stroke="#93c5fd" stroke-width="1.5" filter="url(#boxShadow)" />
+    <text x="20" y="30" font-size="14" font-weight="700" fill="#1e3a8a">2. Preprocessing &amp; Script Router</text>
+    <text x="20" y="52" font-size="11.5" fill="#1e40af">• Unicode NFKC Normalization</text>
+    <text x="20" y="69" font-size="11.5" fill="#1e40af">• Zero-width, URL/User &amp; Hash Cleaning</text>
+    <text x="20" y="86" font-size="11.5" fill="#1e40af">• Non-Destructive Emoji Preservation</text>
+    <text x="20" y="103" font-size="11.5" font-weight="600" fill="#1d4ed8">Script Router: Devanagari (hi) / Bangla (bn)</text>
+  </g>
+
+  <!-- Arrow: Preprocessing -> Claim Pairing -->
+  <path d="M 690 185 L 750 185" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- 3. LOCALIZED CLAIM PAIRING ENGINE -->
+  <g transform="translate(760, 130)">
+    <rect width="280" height="110" rx="12" fill="url(#claimGrad)" stroke="#86efac" stroke-width="1.5" filter="url(#boxShadow)" />
+    <text x="20" y="30" font-size="14" font-weight="700" fill="#065f46">3. Claim Localization Engine</text>
+    <rect x="15" y="42" width="250" height="55" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+    <text x="25" y="62" font-size="11" font-weight="600" fill="#047857">Hindi Claim (y_hi):</text>
+    <text x="25" y="75" font-size="10.5" fill="#064e3b">"जलवायु परिवर्तन और ग्लोबल वार्मिंग..."</text>
+    <text x="25" y="88" font-size="10" fill="#047857">Bengali Claim (y_bn): "জলবায়ু পরিবর্তন..."</text>
+  </g>
+
+  <!-- Downward Pipeline Connector: Claim Pairing -> Sequence Construction -->
+  <path d="M 900 240 L 900 280 L 550 280 L 550 310" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- 4. SEQUENCE PAIR CROSS-ATTENTION FORMAT -->
+  <g transform="translate(180, 315)">
+    <rect width="740" height="55" rx="10" fill="#0f172a" filter="url(#cardShadow)" />
+    <text x="370" y="34" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700" font-family="monospace">
+      Input Pair: [CLS] &lt;Cleaned Comment Text&gt; [SEP] &lt;Localized Target Claim&gt; [SEP]
+    </text>
+    <text x="370" y="49" text-anchor="middle" fill="#94a3b8" font-size="10.5">
+      Tokens attend across both sequences in full 12-layer bidirectional cross-attention
+    </text>
+  </g>
+
+  <!-- Fan-out Arrows from Sequence Pair to 3 Transformers -->
+  <path d="M 320 370 L 220 420" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+  <path d="M 550 370 L 550 420" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+  <path d="M 780 370 L 880 420" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- 5. THREE FINE-TUNED TRANSFORMER BACKBONES -->
+  <!-- Model 1: IndicBERTv2 -->
+  <g transform="translate(70, 425)">
+    <rect width="290" height="175" rx="12" fill="url(#model1Grad)" stroke="#f59e0b" stroke-width="1.5" filter="url(#boxShadow)" />
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#92400e">🥇 IndicBERTv2 (ai4bharat)</text>
+    <text x="20" y="50" font-size="11.5" fill="#78350f">• 12 Layers | 768 Hidden | 12 Heads</text>
+    <text x="20" y="68" font-size="11.5" fill="#78350f">• Pretrained on 22 Indic Languages</text>
+    <text x="20" y="86" font-size="11.5" fill="#78350f">• Best Native Indic Token Representations</text>
+    <text x="20" y="104" font-size="11.5" fill="#78350f">• Class Weight (0.75) + Label Smooth (0.05)</text>
+    <line x1="20" y1="116" x2="270" y2="116" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="20" y="136" font-size="12" font-weight="700" fill="#92400e">Single Model Macro-F1: 0.7172</text>
+    <text x="20" y="154" font-size="11" fill="#78350f">Accuracy: 74.25% (hi: 0.712, bn: 0.722)</text>
+    <rect x="20" y="158" width="250" height="1" fill="#f59e0b" />
+  </g>
+
+  <!-- Model 2: XLM-RoBERTa -->
+  <g transform="translate(405, 425)">
+    <rect width="290" height="175" rx="12" fill="url(#model2Grad)" stroke="#6366f1" stroke-width="1.5" filter="url(#boxShadow)" />
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#3730a3">⚡ XLM-RoBERTa (Meta)</text>
+    <text x="20" y="50" font-size="11.5" fill="#312e81">• 12 Layers | 768 Hidden | 12 Heads</text>
+    <text x="20" y="68" font-size="11.5" fill="#312e81">• 250,000 SentencePiece Vocabulary</text>
+    <text x="20" y="86" font-size="11.5" fill="#312e81">• 2.5 TB Pretraining (Strong Cross-Lingual)</text>
+    <text x="20" y="104" font-size="11.5" fill="#312e81">• Native UTF-8 Byte Emoji Preservation</text>
+    <line x1="20" y1="116" x2="270" y2="116" stroke="#6366f1" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="20" y="136" font-size="12" font-weight="700" fill="#3730a3">Single Model Macro-F1: 0.6714</text>
+    <text x="20" y="154" font-size="11" fill="#312e81">Accuracy: 70.05% (hi: 0.664, bn: 0.680)</text>
+  </g>
+
+  <!-- Model 3: MuRIL v2 -->
+  <g transform="translate(740, 425)">
+    <rect width="290" height="175" rx="12" fill="url(#model3Grad)" stroke="#c084fc" stroke-width="1.5" filter="url(#boxShadow)" />
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#6b21a8">🎯 MuRIL v2 (Google)</text>
+    <text x="20" y="50" font-size="11.5" fill="#581c87">• 12 Layers | 768 Hidden | 12 Heads</text>
+    <text x="20" y="68" font-size="11.5" fill="#581c87">• Indic Script &amp; Latin Transliteration Pretrained</text>
+    <text x="20" y="86" font-size="11.5" fill="#581c87">• Excels at Hinglish/Banglish Code-Mixing</text>
+    <text x="20" y="104" font-size="11.5" fill="#581c87">• Cosine LR (2e-5) + Smoothed Class Weights</text>
+    <line x1="20" y1="116" x2="270" y2="116" stroke="#c084fc" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="20" y="136" font-size="12" font-weight="700" fill="#6b21a8">Single Model Macro-F1: 0.6657</text>
+    <text x="20" y="154" font-size="11" fill="#581c87">Accuracy: 68.29% (hi: 0.668, bn: 0.664)</text>
+  </g>
+
+  <!-- Fan-in Arrows from 3 Transformers to Ensemble -->
+  <path d="M 215 600 L 440 645" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+  <path d="M 550 600 L 550 645" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+  <path d="M 885 600 L 660 645" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- 6. CALIBRATED PROBABILITY SOFT-VOTING ENSEMBLE -->
+  <g transform="translate(260, 650)">
+    <rect width="580" height="75" rx="12" fill="url(#ensembleGrad)" stroke="#10b981" stroke-width="2" filter="url(#cardShadow)" />
+    <text x="290" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#064e3b">
+      6. Calibrated Soft-Voting Ensemble Engine
+    </text>
+    <text x="290" y="47" text-anchor="middle" font-size="12.5" font-weight="600" fill="#047857">
+      P_ensemble(c) = 1/3 · [ P_IndicBERT(c) + P_XLMR(c) + P_MuRIL(c) ]
+    </text>
+    <text x="290" y="64" text-anchor="middle" font-size="11" fill="#065f46">
+      Applies Validation-Tuned Threshold Calibration (Class Multipliers: Favour 1.15, Against 1.30, None 1.0)
+    </text>
+  </g>
+
+  <!-- Arrow: Ensemble -> Final Output -->
+  <path d="M 550 725 L 550 755" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arrow)" />
+
+  <!-- 7. FINAL 3-CLASS DECISION -->
+  <g transform="translate(330, 760)">
+    <rect width="440" height="65" rx="12" fill="url(#outputGrad)" filter="url(#cardShadow)" />
+    <text x="220" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">
+      7. Final Stance Prediction: y* = argmax P_ensemble(c)
+    </text>
+    <g transform="translate(60, 36)">
+      <rect x="0" y="0" width="85" height="22" rx="4" fill="#10b981" />
+      <text x="42.5" y="15" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">🟢 FAVOUR</text>
+
+      <rect x="110" y="0" width="90" height="22" rx="4" fill="#ef4444" />
+      <text x="155" y="15" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">🔴 AGAINST</text>
+
+      <rect x="225" y="0" width="80" height="22" rx="4" fill="#64748b" />
+      <text x="265" y="15" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">⚪ NONE</text>
+    </g>
+  </g>
+
+  <!-- Side Metric Card: Peak Benchmark -->
+  <g transform="translate(800, 745)">
+    <rect width="250" height="85" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#cardShadow)" />
+    <text x="125" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">🔥 Peak Test Performance</text>
+    <text x="125" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">0.7251 Macro-F1</text>
+    <text x="125" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">74.53% Accuracy (738 test rows)</text>
+    <text x="125" y="77" text-anchor="middle" font-size="10.5" fill="#64748b">Hindi F1: 0.7132 | Bengali F1: 0.7372</text>
+  </g>
+</svg>

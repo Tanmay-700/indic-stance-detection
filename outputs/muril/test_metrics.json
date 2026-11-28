@@ -1,0 +1,63 @@
+{
+  "macro_f1": 0.1636,
+  "weighted_f1": 0.1596,
+  "accuracy": 0.3252,
+  "per_class": {
+    "Favour": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 398
+    },
+    "Against": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 100
+    },
+    "None": {
+      "precision": 0.3252,
+      "recall": 1.0,
+      "f1": 0.4908,
+      "support": 240
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      398
+    ],
+    [
+      0,
+      0,
+      100
+    ],
+    [
+      0,
+      0,
+      240
+    ]
+  ],
+  "labels": [
+    "Favour",
+    "Against",
+    "None"
+  ],
+  "raw_macro_f1": 0.1636,
+  "class_multipliers": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "test_by_language": {
+    "bn": {
+      "macro_f1": 0.1636,
+      "accuracy": 0.3252
+    },
+    "hi": {
+      "macro_f1": 0.1636,
+      "accuracy": 0.3252
+    }
+  }
+}
