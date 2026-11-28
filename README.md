@@ -93,11 +93,16 @@ pip install -r requirements.txt
 
 ### 2. Model Deployment & 24/7 Cloud Inference API
 
-#### 🌐 Hosted Cloud Deployment (No local setup required)
-The final fine-tuned IndicBERTv2 model is deployed 24/7 on Hugging Face with an interactive web text widget and a serverless HTTP REST API endpoint:
-* **Model Page & Web Interface**: [https://huggingface.co/rkd0702/indic-climate-stance](https://huggingface.co/rkd0702/indic-climate-stance)
-* **REST API Endpoint**: `https://api-inference.huggingface.co/models/rkd0702/indic-climate-stance`
-* Anyone can test any Hindi, Bengali, or English comment directly in the browser by clicking **"Compute"**.
+#### 🌐 Hosted Cloud Deployments on Hugging Face (24/7 Available)
+All three fine-tuned Indic transformer models are published on the Hugging Face Model Hub:
+* 🥇 **IndicBERTv2 (0.7172 F1)**: [https://huggingface.co/rkd0702/indic-climate-stance](https://huggingface.co/rkd0702/indic-climate-stance)
+* 🥈 **XLM-RoBERTa (0.6714 F1)**: [https://huggingface.co/rkd0702/indic-climate-stance-xlmr](https://huggingface.co/rkd0702/indic-climate-stance-xlmr)
+* 🥉 **MuRIL v2 (0.6657 F1)**: [https://huggingface.co/rkd0702/indic-climate-stance-muril](https://huggingface.co/rkd0702/indic-climate-stance-muril)
+
+#### ⚡ 1-Click Interactive Google Colab Demo
+Evaluators can test all models and the Tri-Transformer ensemble in 1 click directly in the browser:
+* Open [`demo_colab.ipynb`](demo_colab.ipynb) in Google Colab and click **Runtime ➔ Run All**.
+* Features an interactive Gradio web UI embedded inside Colab with dynamic architecture switching, script detection, and confidence meters.
 
 #### 💻 Local Interactive Web Application (Gradio)
 To launch the full interactive Gradio web application locally:

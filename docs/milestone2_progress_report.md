@@ -102,9 +102,11 @@ Table 1 summarizes model performance on the held-out 738-sample Indic test set (
 ## 5. Completed Deliverables & System Status
 
 1. **Public Cloud Model Deployment & Web Interface**:
-   * Hosted 24/7 on Hugging Face Model Hub: [https://huggingface.co/rkd0702/indic-climate-stance](https://huggingface.co/rkd0702/indic-climate-stance)
-   * Built-in interactive Inference Widget allowing real-time evaluation of new and unseen Hindi, Bengali, and English comments with instant stance outputs (`Favour`, `Against`, `None`).
-   * Serverless REST API Endpoint: `https://api-inference.huggingface.co/models/rkd0702/indic-climate-stance`.
+   * All three top Indic transformers hosted 24/7 on Hugging Face Model Hub:
+     * 🥇 **IndicBERTv2 (0.7172 F1)**: [https://huggingface.co/rkd0702/indic-climate-stance](https://huggingface.co/rkd0702/indic-climate-stance)
+     * 🥈 **XLM-RoBERTa (0.6714 F1)**: [https://huggingface.co/rkd0702/indic-climate-stance-xlmr](https://huggingface.co/rkd0702/indic-climate-stance-xlmr)
+     * 🥉 **MuRIL v2 (0.6657 F1)**: [https://huggingface.co/rkd0702/indic-climate-stance-muril](https://huggingface.co/rkd0702/indic-climate-stance-muril)
+   * **1-Click Interactive Evaluation**: Provided via `demo_colab.ipynb` for instant testing in Google Colab with free GPU.
    * Also runnable locally via Gradio (`python app.py`) with full multi-model selection and visualization dashboards.
 2. **Automated Final Prediction Pipeline (`predict.py`)**:
    * Fully implemented to process the final 1,000-sample evaluation dataset (`input.csv` containing columns `Id` and `text`).
