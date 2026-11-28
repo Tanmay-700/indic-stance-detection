@@ -27,3 +27,5 @@ models/checkpoints/
 .DS_Store
 Thumbs.db
 desktop.ini
+.gradio/
+cloudflared.exe
