@@ -4,6 +4,12 @@
 **Project Title:** Automated Stance Detection in Media on Climate Change for Indic Languages  
 **Target Claim:** *"Climate change and global warming is a serious concern."*  
 **Group ID:** J03  
+**Team Members:**
+- Tanmay ([@Tanmay-700](https://github.com/Tanmay-700))
+- Prince Aggarwal ([@princeaggarwal272](https://github.com/princeaggarwal272))
+- Abhishek ([@abhishek-4022](https://github.com/abhishek-4022))
+**Course Instructor:** Dr. Supriya Chanda  
+**GitHub Repository:** [https://github.com/Tanmay-700/indic-stance-detection](https://github.com/Tanmay-700/indic-stance-detection)  
 **Target Languages:** Hindi (हिंदी), Bengali (বাংলা), and Code-Mixed Indic (Hinglish / Banglish)  
 **Date:** November 2026  
 

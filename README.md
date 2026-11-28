@@ -3,13 +3,22 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![Gradio](https://img.shields.io/badge/Gradio-6.31-orange.svg)](https://gradio.app/)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20%26%20API-yellow.svg)](https://huggingface.co/rkd0702/indic-climate-stance)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tanmay-700/indic-stance-detection/blob/master/demo_colab.ipynb)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models%20%26%20API-yellow.svg)](https://huggingface.co/rkd0702/indic-climate-stance)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Automated 3-class stance detection (`Favour`, `Against`, `None`) on YouTube and social media comments in **Hindi**, **Bengali**, and **Code-Mixed Indic (Hinglish/Banglish)** toward the claim:
 > **"Climate change and global warming is a serious concern."**
 
-Developed for **CSET 346: Natural Language Processing**, Bennett University (Group: **J03**).
+Developed for **CSET 346: Natural Language Processing**, Bennett University (Group: **J03**).  
+**Course Instructor:** Dr. Supriya Chanda
+
+### 👥 Team Members (Group J03)
+* **Tanmay** ([@Tanmay-700](https://github.com/Tanmay-700))
+* **Prince Aggarwal** ([@princeaggarwal272](https://github.com/princeaggarwal272))
+* **Abhishek** ([@abhishek-4022](https://github.com/abhishek-4022))
+
+**Repository:** [https://github.com/Tanmay-700/indic-stance-detection](https://github.com/Tanmay-700/indic-stance-detection)
 
 ---
 
@@ -86,8 +95,8 @@ Primary Evaluation Metric: **Macro-averaged F1-Score**.
 
 ### 1. Installation
 ```bash
-git clone https://github.com/your-username/indic-climate-stance.git
-cd indic-climate-stance
+git clone https://github.com/Tanmay-700/indic-stance-detection.git
+cd indic-stance-detection
 pip install -r requirements.txt
 ```
 

@@ -3,6 +3,9 @@
 **CSET 346: Natural Language Processing — Final Technical Report**  
 *Bennett University, Greater Noida, India*  
 **Group:** J03  
+**Authors:** Tanmay ([@Tanmay-700](https://github.com/Tanmay-700)), Prince Aggarwal ([@princeaggarwal272](https://github.com/princeaggarwal272)), Abhishek ([@abhishek-4022](https://github.com/abhishek-4022))  
+**Course Instructor:** Dr. Supriya Chanda  
+**Code & Models:** [https://github.com/Tanmay-700/indic-stance-detection](https://github.com/Tanmay-700/indic-stance-detection)  
 **Target Claim:** *"Climate change and global warming is a serious concern."*  
 **Target Languages:** Hindi (हिंदी), Bengali (বাংলা), and Code-Mixed Indic (Hinglish / Banglish)
 
