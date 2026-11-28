@@ -708,4 +708,33 @@ def create_demo() -> gr.Blocks:
 
 
 if __name__ == "__main__":
-    create_demo().launch(server_name="127.0.0.1", server_port=7865, theme=THEME, css=CUSTOM_CSS)
+    import argparse
+    import os
+
+    parser = argparse.ArgumentParser(description="Indic Climate Stance Detection Web App & API")
+    parser.add_argument("--share", action="store_true", help="Generate a public gradio.live share link")
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.environ.get("PORT", 7865)),
+        help="Port to listen on (default: 7865, or 7860 on Hugging Face Spaces)",
+    )
+    parser.add_argument(
+        "--host",
+        type=str,
+        default=os.environ.get("HOST", "0.0.0.0" if os.environ.get("SPACE_ID") else "127.0.0.1"),
+        help="Host to bind to",
+    )
+    args = parser.parse_args()
+
+    in_space = bool(os.environ.get("SPACE_ID"))
+    server_port = 7860 if in_space else args.port
+    server_name = "0.0.0.0" if in_space else args.host
+
+    create_demo().launch(
+        server_name=server_name,
+        server_port=server_port,
+        share=args.share,
+        theme=THEME,
+        css=CUSTOM_CSS,
+    )
