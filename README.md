@@ -3,6 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![Gradio](https://img.shields.io/badge/Gradio-6.31-orange.svg)](https://gradio.app/)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20%26%20API-yellow.svg)](https://huggingface.co/rkd0702/indic-climate-stance)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Automated 3-class stance detection (`Favour`, `Against`, `None`) on YouTube and social media comments in **Hindi**, **Bengali**, and **Code-Mixed Indic (Hinglish/Banglish)** toward the claim:
@@ -90,8 +91,16 @@ cd indic-climate-stance
 pip install -r requirements.txt
 ```
 
-### 2. Run the Interactive Web Application (Model Deployment)
-To launch the interactive Gradio web application locally:
+### 2. Model Deployment & 24/7 Cloud Inference API
+
+#### 🌐 Hosted Cloud Deployment (No local setup required)
+The final fine-tuned IndicBERTv2 model is deployed 24/7 on Hugging Face with an interactive web text widget and a serverless HTTP REST API endpoint:
+* **Model Page & Web Interface**: [https://huggingface.co/rkd0702/indic-climate-stance](https://huggingface.co/rkd0702/indic-climate-stance)
+* **REST API Endpoint**: `https://api-inference.huggingface.co/models/rkd0702/indic-climate-stance`
+* Anyone can test any Hindi, Bengali, or English comment directly in the browser by clicking **"Compute"**.
+
+#### 💻 Local Interactive Web Application (Gradio)
+To launch the full interactive Gradio web application locally:
 ```bash
 python app.py
 ```

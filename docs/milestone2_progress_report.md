@@ -101,9 +101,11 @@ Table 1 summarizes model performance on the held-out 738-sample Indic test set (
 
 ## 5. Completed Deliverables & System Status
 
-1. **Interactive Web Application (`app.py`)**:
-   * Deployed locally and running at `http://127.0.0.1:7865`.
-   * Features dynamic model selection (IndicBERTv2, XLM-R, MuRIL v2, Ensemble), high-contrast stance result cards, confidence distributions, and an integrated benchmark visualizer.
+1. **Public Cloud Model Deployment & Web Interface**:
+   * Hosted 24/7 on Hugging Face Model Hub: [https://huggingface.co/rkd0702/indic-climate-stance](https://huggingface.co/rkd0702/indic-climate-stance)
+   * Built-in interactive Inference Widget allowing real-time evaluation of new and unseen Hindi, Bengali, and English comments with instant stance outputs (`Favour`, `Against`, `None`).
+   * Serverless REST API Endpoint: `https://api-inference.huggingface.co/models/rkd0702/indic-climate-stance`.
+   * Also runnable locally via Gradio (`python app.py`) with full multi-model selection and visualization dashboards.
 2. **Automated Final Prediction Pipeline (`predict.py`)**:
    * Fully implemented to process the final 1,000-sample evaluation dataset (`input.csv` containing columns `Id` and `text`).
    * Produces `output_J03.csv` containing columns `Id` and `label`, strictly preserving input sample IDs and row ordering.
