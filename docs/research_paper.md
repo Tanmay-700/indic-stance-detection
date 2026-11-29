@@ -28,7 +28,14 @@ Climate change poses an existential threat to South Asia, causing unprecedented 
 3. **Domain Nuance (Stance vs. Sentiment)**: Stance detection requires determining whether an author supports or opposes a *specific target claim*, which is mathematically distinct from standard sentiment polarity. For example, a cynical comment such as *"Humans are polluting the Earth as if it has to be rented tomorrow! 😂"* expresses negative emotional sentiment but is emphatically in **`Favour`** of the claim that global warming is a serious concern.
 4. **Severe Class Imbalance**: In public climate discourse, users acknowledging climate reality (`Favour`) heavily outnumber climate skeptics (`Against`), causing standard neural classifiers to collapse on minority denialist arguments.
 
-To address these challenges, we formulate stance detection as a **Sequence-Pair Cross-Attention Task** $[CLS] \, x_{\text{comment}} \, [SEP] \, y_{\text{claim}} \, [SEP]$. We conduct extensive empirical evaluations across classical ML, multilingual sentence embeddings, and fine-tuned pre-trained transformers, culminating in an optimal soft-voting ensemble.
+### 1.1 Formal Problem Formulation
+Let an input social media comment be represented as a token sequence $\mathbf{x} = (t_1, t_2, \dots, t_n)$ written in a language $L \in \{\text{hi}, \text{bn}, \text{en}, \text{code-mixed}\}$. Let the target proposition claim in corresponding language $L$ be $\mathbf{y}_{\text{claim}}^{(L)} = (c_1, c_2, \dots, c_m)$. The stance classification objective is to learn a parameterized hypothesis function $f_\theta: (\mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}) \to \mathcal{Y}$ mapping the sequence pair to the label space:
+$$\mathcal{Y} = \{\text{Favour}, \text{Against}, \text{None}\}$$
+
+where:
+$$f_\theta(\mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}) = \arg\max_{c \in \mathcal{Y}} P(y = c \mid \mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}; \theta)$$
+
+We formulate this as a **Sequence-Pair Cross-Attention Task** $[CLS] \, \mathbf{x} \, [SEP] \, \mathbf{y}_{\text{claim}}^{(L)} \, [SEP]$. We conduct extensive empirical evaluations across classical ML, multilingual sentence embeddings, and fine-tuned pre-trained transformers, culminating in an optimal soft-voting ensemble.
 
 ---
 
@@ -106,11 +113,24 @@ Social media comments contain unstructured noise that degrades transformer token
 In conventional stance detection literature, foreign-language comments are often paired with a static English claim. We identified that pairing a Hindi comment with an English claim forces the early cross-attention heads of the transformer to bridge cross-lingual syntactic differences, degrading performance. 
 
 Instead, we introduce **Localized Claim Pairing**:
-* For Hindi: $y_{\text{claim}} =$ `"जलवायु परिवर्तन और ग्लोबल वार्मिंग एक गंभीर चिंता का विषय है।"`
-* For Bengali: $y_{\text{claim}} =$ `"জলবায়ু পরিবর্তন এবং গ্লোবাল ওয়ার্মিং একটি গুরুতর উদ্বেগের বিষয়।"`
-* For English / Unk: $y_{\text{claim}} =$ `"Climate change and global warming is a serious concern."`
+* For Hindi ($L = \text{hi}$): $\mathbf{y}_{\text{claim}}^{(\text{hi})} =$ `"जलवायु परिवर्तन और ग्लोबल वार्मिंग एक गंभीर चिंता का विषय है।"`
+* For Bengali ($L = \text{bn}$): $\mathbf{y}_{\text{claim}}^{(\text{bn})} =$ `"জলবায়ু পরিবর্তন এবং গ্লোবাল ওয়ার্মিং একটি গুরুতর উদ্বেগের বিষয়।"`
+* For English / Unk ($L = \text{en}$): $\mathbf{y}_{\text{claim}}^{(\text{en})} =$ `"Climate change and global warming is a serious concern."`
 
-This allows the self-attention mechanism to compute direct semantic dot-products within the same script and morphological space.
+#### Mathematical Formulation of Cross-Attention
+Given comment token embeddings $\mathbf{E}_x \in \mathbb{R}^{n \times d}$ and claim token embeddings $\mathbf{E}_c \in \mathbb{R}^{m \times d}$, the combined input sequence embedding is formed as:
+$$\mathbf{H}^{(0)} = \left[ \mathbf{e}_{[CLS]} \,\|\, \mathbf{E}_x \,\|\, \mathbf{e}_{[SEP]} \,\|\, \mathbf{E}_c \,\|\, \mathbf{e}_{[SEP]} \right] + \mathbf{E}_{\text{pos}} + \mathbf{E}_{\text{seg}}$$
+
+At transformer layer $l$, the multi-head self-attention computes query ($\mathbf{Q}$), key ($\mathbf{K}$), and value ($\mathbf{V}$) linear projections:
+$$\mathbf{Q}^{(l)} = \mathbf{H}^{(l-1)} \mathbf{W}_Q^{(l)}, \quad \mathbf{K}^{(l)} = \mathbf{H}^{(l-1)} \mathbf{W}_K^{(l)}, \quad \mathbf{V}^{(l)} = \mathbf{H}^{(l-1)} \mathbf{W}_V^{(l)}$$
+
+The cross-attention alignment distribution $\mathbf{A}^{(l)}$ over all sequence tokens is computed via scaled dot-product attention:
+$$\mathbf{A}^{(l)} = \text{softmax}\left( \frac{\mathbf{Q}^{(l)} {\mathbf{K}^{(l)}}^\top}{\sqrt{d_k}} \right)$$
+
+Specifically, the cross-attention weight $A_{i, j}^{(l)}$ capturing the alignment between comment token $i$ and localized proposition claim token $j$ is given by:
+$$A_{i, j}^{(l)} = \frac{\exp\left( \frac{\mathbf{q}_i^{(l)\top} \mathbf{k}_j^{(l)}}{\sqrt{d_k}} \right)}{\sum_{k'=1}^{N_{\text{total}}} \exp\left( \frac{\mathbf{q}_i^{(l)\top} \mathbf{k}_{k'}^{(l)}}{\sqrt{d_k}} \right)}$$
+
+When the comment and claim share the same linguistic morphology and script ($L_x = L_c$), the dot product $\mathbf{q}_i^{(l)\top} \mathbf{k}_j^{(l)}$ directly measures semantic stance compatibility (affirmation, negation, or neutrality) rather than cross-lingual translation divergence.
 
 ### 3.3 Transformer Fine-Tuning & Imbalance Optimization
 We fine-tune three complementary transformer architectures:
@@ -118,29 +138,47 @@ We fine-tune three complementary transformer architectures:
 2. **XLM-RoBERTa** (`xlm-roberta-base`): 12-layer model pretrained on 2.5TB of Common Crawl data across 100 languages with a 250,000 SentencePiece vocabulary (Conneau et al., 2020).
 3. **MuRIL v2** (`google/muril-base-cased`): Multilingual Representations for Indic Languages (Khanuja et al., 2021), specifically pretrained on parallel and transliterated Indic text, providing robustness against Hinglish and Banglish.
 
-**Loss Function with Smoothed Class Weights**:
-To combat the 54:14:32 class imbalance without destabilizing gradients, we compute smoothed inverse-frequency weights:
-$$w_c = \left(\frac{N}{C \cdot N_c}\right)^{0.75}$$
-We apply **Label Smoothing** ($\epsilon = 0.05$) to prevent the network from becoming overconfident on the majority `Favour` class:
-$$\mathcal{L}_{\text{CE}} = - \sum_{c=1}^C \left[(1 - \epsilon) y_c + \frac{\epsilon}{C}\right] \log p_c$$
+#### Loss Formulation with Smoothed Class Weights & Label Smoothing
+To combat the severe 54:14:32 class imbalance without destabilizing gradients, we compute smoothed inverse-frequency weights parameterized by power $\gamma = 0.75$:
+$$w_c = \left(\frac{N}{C \cdot N_c}\right)^\gamma = \left(\frac{N}{3 \cdot N_c}\right)^{0.75}$$
+where $N$ is the total number of training instances, $C=3$ is the number of classes, and $N_c$ is the count of class $c$.
 
-**Optimization**:
-Models are trained with AdamW ($\beta_1=0.9, \beta_2=0.999$, weight decay $0.01$), batch size 16, mixed precision (`FP16`), and a cosine annealing learning rate scheduler with 8% linear warmup. Initial learning rates were set to $2 \times 10^{-5}$ for IndicBERTv2 and XLM-R, and $2 \times 10^{-5}$ for MuRIL v2.
+To prevent the model from becoming overconfident on majority classes, we apply **Label Smoothing** ($\epsilon = 0.05$). The smoothed ground-truth distribution $\tilde{\mathbf{y}}_i$ for training sample $i$ is defined as:
+$$\tilde{y}_{i, c} = (1 - \epsilon) \cdot y_{i, c} + \frac{\epsilon}{C} = \begin{cases} 1 - 0.05 + \frac{0.05}{3} = 0.9667, & \text{if } c = y_i \\ \frac{0.05}{3} = 0.0167, & \text{if } c \ne y_i \end{cases}$$
+
+The network outputs unnormalized logit vector $\mathbf{z}_i \in \mathbb{R}^C$. The predicted class probability $\hat{p}_{i, c}$ is computed via the softmax function:
+$$\hat{p}_{i, c} = \frac{\exp(z_{i, c})}{\sum_{j=1}^C \exp(z_{i, j})}$$
+
+The objective function minimized during training is the **Weighted Regularized Cross-Entropy Loss**:
+$$\mathcal{L}_{\text{WCE}}(\theta) = - \frac{1}{B} \sum_{i=1}^B \sum_{c=1}^C w_c \cdot \tilde{y}_{i, c} \cdot \log \hat{p}_{i, c} + \lambda \|\theta\|_2^2$$
+where $B$ is the batch size and $\lambda = 0.01$ denotes the weight decay coefficient.
+
+#### Learning Rate Schedule: Cosine Annealing with Linear Warmup
+Models are optimized using AdamW ($\beta_1=0.9, \beta_2=0.999$, $\epsilon_{\text{adam}}=10^{-8}$). The learning rate $\eta(t)$ at training step $t \in [1, T_{\text{total}}]$ is governed by:
+$$\eta(t) = \begin{cases} \eta_{\text{max}} \cdot \frac{t}{T_{\text{warmup}}}, & 0 \le t \le T_{\text{warmup}} \\ \eta_{\text{min}} + \frac{1}{2}(\eta_{\text{max}} - \eta_{\text{min}}) \left[1 + \cos\left( \frac{t - T_{\text{warmup}}}{T_{\text{total}} - T_{\text{warmup}}} \pi \right)\right], & T_{\text{warmup}} < t \le T_{\text{total}} \end{cases}$$
+where $\eta_{\text{max}} = 2 \times 10^{-5}$, $\eta_{\text{min}} = 1 \times 10^{-7}$, and $T_{\text{warmup}} = 0.10 \cdot T_{\text{total}}$.
 
 ### 3.4 Calibrated Soft-Voting Ensemble
-Rather than hard majority voting, we perform probability soft-voting:
-$$P_{\text{ensemble}}(y = c \mid x) = \frac{1}{M} \sum_{m=1}^M P_m(y = c \mid x)$$
-Furthermore, threshold multipliers tuned on the validation set ($\alpha_{\text{Favour}} = 1.15, \alpha_{\text{Against}} = 1.30, \alpha_{\text{None}} = 1.00$) scale the raw probabilities before argmax selection:
-$$y^* = \arg\max_{c \in \{\text{Favour, Against, None}\}} \left[ \alpha_c \cdot P_{\text{ensemble}}(y = c \mid x) \right]$$
+Rather than hard majority voting, we perform probability soft-voting across $M = 3$ fine-tuned models (IndicBERTv2, XLM-RoBERTa, MuRIL v2):
+$$\bar{P}(y = c \mid \mathbf{x}) = \sum_{m=1}^M \beta_m P_m(y = c \mid \mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}), \quad \text{where } \beta_m = \frac{1}{M} = \frac{1}{3}$$
+
+To maximize Macro-F1 across imbalanced classes, threshold multipliers $\vec{\alpha} = (\alpha_{\text{Favour}}, \alpha_{\text{Against}}, \alpha_{\text{None}})$ optimized via validation grid search are applied before the argmax decision:
+$$\hat{y}^* = \arg\max_{c \in \{\text{Favour, Against, None}\}} \left[ \alpha_c \cdot \bar{P}(y = c \mid \mathbf{x}) \right]$$
+where $\alpha_{\text{Favour}} = 1.15$, $\alpha_{\text{Against}} = 1.30$, and $\alpha_{\text{None}} = 1.00$. The $1.30\times$ multiplier on the minority `Against` class compensates for marginal decision boundaries without causing false-positive cascades.
 
 ---
 
 ## 4. Experimental Results & Discussion
 
 ### 4.1 Evaluation Metrics
-The primary evaluation metric mandated by the competition is **Macro-averaged F1-Score**:
-$$\text{Macro-F1} = \frac{1}{3} \left( F1_{\text{Favour}} + F1_{\text{Against}} + F1_{\text{None}} \right)$$
-We also report overall Accuracy, per-class Precision, Recall, and F1, as well as language-stratified metrics on the held-out 738-sample test set (`stance_indic_test.csv`).
+Evaluation is governed by standard classification metrics. For each class $c \in \{\text{Favour, Against, None}\}$, Precision ($P_c$), Recall ($R_c$), and $F_1$-Score are defined as:
+$$P_c = \frac{TP_c}{TP_c + FP_c}, \quad R_c = \frac{TP_c}{TP_c + FN_c}, \quad F1_c = \frac{2 \cdot P_c \cdot R_c}{P_c + R_c}$$
+
+The primary competition metric is the **Macro-averaged F1-Score**, which weights all classes equally:
+$$\text{Macro-F1} = \frac{1}{C} \sum_{c=1}^C F1_c = \frac{1}{3} \left( F1_{\text{Favour}} + F1_{\text{Against}} + F1_{\text{None}} \right)$$
+
+Overall classification Accuracy is defined across all $N_{\text{test}} = 738$ test instances:
+$$\text{Accuracy} = \frac{\sum_{c=1}^C TP_c}{N_{\text{test}}}$$
 
 ### 4.2 Comparative Model Leaderboard
 Table 2 details the performance of all evaluated models on the 738-sample Indic test set:
