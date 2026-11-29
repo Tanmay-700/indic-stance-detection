@@ -3,7 +3,7 @@
 **Institution:** School of Computer Science Engineering & Technology, Bennett University  
 **Project Title:** Automated Stance Detection in Media on Climate Change for Indic Languages  
 **Target Claim:** *"Climate change and global warming is a serious concern."*  
-**Group ID:** J03  
+**Group ID:** 09  
 **Team Members:**
 - Tanmay ([@Tanmay-700](https://github.com/Tanmay-700))
 - Prince Aggarwal ([@princeaggarwal272](https://github.com/princeaggarwal272))
@@ -116,7 +116,7 @@ Table 1 summarizes model performance on the held-out 738-sample Indic test set (
    * Also runnable locally via Gradio (`python app.py`) with full multi-model selection and visualization dashboards.
 2. **Automated Final Prediction Pipeline (`predict.py`)**:
    * Fully implemented to process the final 1,000-sample evaluation dataset (`input.csv` containing columns `Id` and `text`).
-   * Produces `output_J03.csv` containing columns `Id` and `label`, strictly preserving input sample IDs and row ordering.
+   * Produces `output_09.csv` containing columns `Id` and `label`, strictly preserving input sample IDs and row ordering.
 3. **Architecture Diagram & Technical Paper**:
    * System block diagram generated in both vector SVG (`docs/model_architecture.svg`) and high-res PNG (`docs/model_architecture.png`).
    * Full 6-page research paper written in academic conference format (`docs/research_paper.md`).
@@ -126,6 +126,6 @@ Table 1 summarizes model performance on the held-out 738-sample Indic test set (
 ---
 
 ## 6. Next Steps for Final Milestone Submission
-1. **Evaluation Dataset Ingestion**: Execute `predict.py` on the instructor's official blinded evaluation dataset (`input.csv`) immediately upon release to generate `output_J03.csv`.
+1. **Evaluation Dataset Ingestion**: Execute `predict.py` on the instructor's official blinded evaluation dataset (`input.csv`) immediately upon release to generate `output_09.csv`.
 2. **Public Web URL Hosting**: Launch Gradio with public sharing (`python app.py --share`) or deploy to Hugging Face Spaces for direct evaluator testing.
 3. **Final Code Freeze**: Push latest commits to the team GitHub repository and compile final documentation into PDF format.

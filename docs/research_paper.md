@@ -2,7 +2,7 @@
 
 **CSET 346: Natural Language Processing — Final Technical Report**  
 *Bennett University, Greater Noida, India*  
-**Group:** J03  
+**Group:** 09  
 **Authors:** Tanmay ([@Tanmay-700](https://github.com/Tanmay-700)), Prince Aggarwal ([@princeaggarwal272](https://github.com/princeaggarwal272)), Abhishek ([@abhishek-4022](https://github.com/abhishek-4022))  
 **Course Instructor:** Dr. Supriya Chanda  
 **Code & Models:** [https://github.com/Tanmay-700/indic-stance-detection](https://github.com/Tanmay-700/indic-stance-detection)  
@@ -230,7 +230,7 @@ The system is deployed locally and accessible via web interface on `http://127.0
 * An interactive Leaderboard and Visualizations explorer displaying confusion matrices, training loss curves, and transfer heatmaps.
 
 ### 6.2 Standalone Batch Prediction Script (`predict.py`)
-For the final Milestone 2 evaluation on the 1,000-sample test set (`input.csv`), we provide `predict.py`. It accepts `input.csv` containing columns `[Id, text]`, loads the fine-tuned ensemble, runs localized inference, and outputs `output_J03.csv` with columns `[Id, label]` strictly maintaining ID order and row alignment.
+For the final Milestone 2 evaluation on the 1,000-sample test set (`input.csv`), we provide `predict.py`. It accepts `input.csv` containing columns `[Id, text]`, loads the fine-tuned ensemble, runs localized inference, and outputs `output_09.csv` with columns `[Id, label]` strictly maintaining ID order and row alignment.
 
 ---
 

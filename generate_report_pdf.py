@@ -35,7 +35,7 @@ def main():
     <div class="report-header">
       <div class="inst-banner">
         <div><strong>School of Computer Science Engineering &amp; Technology</strong> | Bennett University, Greater Noida, UP</div>
-        <div class="badge-group">Group ID: <strong>J03</strong></div>
+        <div class="badge-group">Group ID: <strong>09</strong></div>
       </div>
       <h1 class="report-title">CSET 346: Natural Language Processing &mdash; Milestone 2 Technical Report</h1>
       <div class="report-subtitle">Automated Stance Detection in Media on Climate Change for Indic Languages</div>
@@ -83,7 +83,7 @@ def main():
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CSET 346: Milestone 2 Technical Report (Group J03)</title>
+<title>CSET 346: Milestone 2 Technical Report (Group 09)</title>
 
 <!-- KaTeX for formula rendering -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
@@ -295,7 +295,7 @@ window.addEventListener("DOMContentLoaded", function() {{
     {page1_body_html}
   </div>
   <div class="footer-bar">
-    <div>CSET 346: NLP &mdash; Group J03 | Bennett University</div>
+    <div>CSET 346: NLP &mdash; Group 09 | Bennett University</div>
     <div>Page 1 of 2</div>
   </div>
 </div>
@@ -306,7 +306,7 @@ window.addEventListener("DOMContentLoaded", function() {{
     {page2_body_html}
   </div>
   <div class="footer-bar">
-    <div>CSET 346: NLP &mdash; Group J03 | Bennett University</div>
+    <div>CSET 346: NLP &mdash; Group 09 | Bennett University</div>
     <div>Page 2 of 2</div>
   </div>
 </div>

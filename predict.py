@@ -9,8 +9,8 @@ Produces `output_<group_id>.csv` containing:
 - `label`: Predicted stance (`Favour`, `Against`, `None`)
 
 Usage:
-    python predict.py --input input.csv --output output_J03.csv
-    python predict.py --group-id J03  # Defaults to input.csv -> output_J03.csv
+    python predict.py --input input.csv --output output_09.csv
+    python predict.py --group-id 09  # Defaults to input.csv -> output_09.csv
 """
 
 from __future__ import annotations
@@ -188,7 +188,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate stance predictions for final evaluation dataset.")
     parser.add_argument("--input", type=str, default="input.csv", help="Path to input.csv (default: input.csv)")
     parser.add_argument("--output", type=str, default=None, help="Path to output_<group_id>.csv")
-    parser.add_argument("--group-id", type=str, default="J03", help="Group identifier (default: J03)")
+    parser.add_argument("--group-id", type=str, default="09", help="Group identifier (default: 09)")
     parser.add_argument("--batch-size", type=int, default=32, help="Inference batch size (default: 32)")
     args = parser.parse_args()
 

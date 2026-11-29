@@ -75,7 +75,7 @@ Fine-tuned transformer model for automated 3-class stance classification on soci
 > *"Climate change and global warming is a serious concern."*
 
 - **Institution:** Bennett University (CSET 346: Natural Language Processing)
-- **Group ID:** J03
+- **Group ID:** 09
 - **Base Model:** `{base_model}`
 - **Languages:** Hindi (हिंदी), Bengali (বাংলা), Hinglish, Banglish, English
 - **Macro-F1 Score:** **{macro_f1}** | **Accuracy:** **{accuracy}**

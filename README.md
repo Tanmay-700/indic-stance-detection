@@ -10,10 +10,10 @@
 Automated 3-class stance detection (`Favour`, `Against`, `None`) on YouTube and social media comments in **Hindi**, **Bengali**, and **Code-Mixed Indic (Hinglish/Banglish)** toward the claim:
 > **"Climate change and global warming is a serious concern."**
 
-Developed for **CSET 346: Natural Language Processing**, Bennett University (Group: **J03**).  
+Developed for **CSET 346: Natural Language Processing**, Bennett University (Group: **09**).  
 **Course Instructor:** Dr. Supriya Chanda
 
-### 👥 Team Members (Group J03)
+### 👥 Team Members (Group 09)
 * **Tanmay** ([@Tanmay-700](https://github.com/Tanmay-700))
 * **Prince Aggarwal** ([@princeaggarwal272](https://github.com/princeaggarwal272))
 * **Abhishek** ([@abhishek-4022](https://github.com/abhishek-4022))
@@ -128,10 +128,10 @@ python app.py --share
 ### 3. Generate Predictions on Final Evaluation Dataset (`input.csv`)
 For the final Milestone 2 evaluation (1,000 Hindi & Bengali samples), run `predict.py`:
 ```bash
-python predict.py --input input.csv --output output_J03.csv --group-id J03
+python predict.py --input input.csv --output output_09.csv --group-id 09
 ```
 - **Input File**: Must contain columns `Id` and `text`.
-- **Output File**: Generates `output_J03.csv` containing columns `Id` and `label` (`Favour`, `Against`, `None`), strictly preserving the exact row count, IDs, and order of the input file.
+- **Output File**: Generates `output_09.csv` containing columns `Id` and `label` (`Favour`, `Against`, `None`), strictly preserving the exact row count, IDs, and order of the input file.
 
 ### 4. Run Unit Tests
 ```bash

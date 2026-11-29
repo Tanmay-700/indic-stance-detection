@@ -111,7 +111,7 @@ def main():
         </div>
       </div>
       <div class="group-meta">
-        <strong>Group:</strong> J03 &nbsp;|&nbsp; 
+        <strong>Group:</strong> 09 &nbsp;|&nbsp; 
         <strong>Course Instructor:</strong> Dr. Supriya Chanda &nbsp;|&nbsp; 
         <strong>Code &amp; Artifacts:</strong> <a href="https://github.com/Tanmay-700/indic-stance-detection">github.com/Tanmay-700/indic-stance-detection</a>
       </div>
