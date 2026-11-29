@@ -158,5 +158,8 @@ All 12 unit tests pass across preprocessing, script detection, translation cache
 
 ---
 
-## 📄 Technical Research Paper
-A complete, 6-page research paper detailing methodology, loss formulations, error analysis, and cross-lingual transfer is available in [`docs/research_paper.md`](docs/research_paper.md).
+## 📄 Technical Research Paper & Deliverables
+* **Publication PDF (Ready for Submission)**: [`docs/research_paper.pdf`](docs/research_paper.pdf)
+* **Markdown Source**: [`docs/research_paper.md`](docs/research_paper.md)
+* **Milestone 2 Progress Report**: [`docs/milestone2_progress_report.md`](docs/milestone2_progress_report.md)
+* **PDF Compilation Script**: [`generate_paper_pdf.py`](generate_paper_pdf.py) (recompiles paper with KaTeX math typesetting & high-res diagrams)
