@@ -159,10 +159,10 @@ All 12 unit tests pass across preprocessing, script detection, translation cache
 ---
 
 ## 📄 Technical Reports, Papers & Deliverables
-* **Technical Report / Milestone 2 Report PDF (2 Pages)**: [`docs/technical_report.pdf`](docs/technical_report.pdf) (also [`docs/milestone2_progress_report.pdf`](docs/milestone2_progress_report.pdf))
+* **Technical Report Markdown**: [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) &amp; [`docs/technical_report.md`](docs/technical_report.md) (Exact markdown of the 4-page Technical Report)
+* **Technical Report PDF**: [`docs/Technical_Report.pdf`](docs/Technical_Report.pdf) (also [`docs/milestone2_progress_report.pdf`](docs/milestone2_progress_report.pdf))
 * **Full Research Paper PDF (Submission Ready)**: [`docs/research_paper.pdf`](docs/research_paper.pdf)
 * **Research Paper Markdown Source**: [`docs/research_paper.md`](docs/research_paper.md)
-* **Milestone 2 Markdown Source**: [`docs/milestone2_progress_report.md`](docs/milestone2_progress_report.md)
 * **Report Compilation Scripts**:
-  * [`generate_report_pdf.py`](generate_report_pdf.py) &mdash; Generates the 2-page Milestone 2 Technical Report PDF
+  * [`generate_report_pdf.py`](generate_report_pdf.py) &mdash; Generates the Milestone 2 Technical Report PDF
   * [`generate_paper_pdf.py`](generate_paper_pdf.py) &mdash; Generates the full Research Paper PDF with KaTeX math & vector figures
