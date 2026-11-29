@@ -181,8 +181,8 @@ def main():
 
 body {{
   font-family: "Times New Roman", Times, "Cambria", Georgia, serif;
-  font-size: 8.9pt;
-  line-height: 1.30;
+  font-size: 9.8pt;
+  line-height: 1.36;
   color: #111;
   background-color: #fff;
   margin: 0;
@@ -194,24 +194,24 @@ body {{
 h1, h2, h3, h4 {{
   font-family: "Times New Roman", Times, serif;
   color: #000;
-  margin-top: 0.7em;
-  margin-bottom: 0.25em;
+  margin-top: 0.75em;
+  margin-bottom: 0.28em;
   font-weight: bold;
   page-break-after: avoid;
   break-after: avoid;
 }}
 
 .paper-title {{
-  font-size: 16pt;
+  font-size: 17.5pt;
   text-align: center;
   font-weight: bold;
   margin: 0.1em 0 0.35em 0;
-  line-height: 1.2;
+  line-height: 1.22;
 }}
 
 .paper-course {{
   text-align: center;
-  font-size: 8pt;
+  font-size: 8.6pt;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: #333;
@@ -220,7 +220,7 @@ h1, h2, h3, h4 {{
 
 .paper-inst {{
   text-align: center;
-  font-size: 8pt;
+  font-size: 8.6pt;
   font-style: italic;
   color: #555;
   margin-bottom: 0.4em;
@@ -230,42 +230,42 @@ h1, h2, h3, h4 {{
   display: flex;
   justify-content: space-around;
   text-align: center;
-  margin: 0.4em auto 0.3em auto;
-  max-width: 92%;
+  margin: 0.45em auto 0.35em auto;
+  max-width: 94%;
 }}
 
 .author-item {{
   flex: 1;
-  padding: 0 4px;
+  padding: 0 5px;
 }}
 
 .author-name {{
-  font-size: 10pt;
+  font-size: 10.8pt;
   font-weight: bold;
   color: #111;
 }}
 
 .author-affiliation {{
-  font-size: 7.5pt;
+  font-size: 8.2pt;
   color: #444;
-  line-height: 1.2;
-  margin-top: 1px;
+  line-height: 1.22;
+  margin-top: 2px;
 }}
 
 .group-meta {{
   text-align: center;
-  font-size: 7.8pt;
+  font-size: 8.5pt;
   color: #333;
   margin-top: 3px;
 }}
 
 .target-spec-box {{
   text-align: center;
-  font-size: 7.8pt;
+  font-size: 8.5pt;
   background-color: #f8f9fa;
   border: 1px solid #e2e8f0;
   border-radius: 4px;
-  padding: 2.5px 8px;
+  padding: 3px 8px;
   margin: 5px auto 6px auto;
   max-width: 96%;
 }}
@@ -273,15 +273,15 @@ h1, h2, h3, h4 {{
 .abstract-box {{
   background: #fdfdfe;
   border-left: 2.5px solid #2563eb;
-  padding: 5px 10px;
+  padding: 6px 12px;
   margin: 6px 10px 5px 10px;
   text-align: justify;
-  font-size: 8.2pt;
-  line-height: 1.28;
+  font-size: 9.0pt;
+  line-height: 1.33;
 }}
 
 .abstract-box h2 {{
-  font-size: 9pt;
+  font-size: 10pt;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -297,34 +297,34 @@ h1, h2, h3, h4 {{
 /* Two Column Layout */
 .body-columns {{
   column-count: 2;
-  column-gap: 15px;
+  column-gap: 16px;
   text-align: justify;
 }}
 
 h2 {{
-  font-size: 10pt;
+  font-size: 10.8pt;
   text-transform: uppercase;
   border-bottom: 0.5px solid #ccc;
   padding-bottom: 1.5px;
-  margin-top: 0.75em;
-  margin-bottom: 0.25em;
+  margin-top: 0.8em;
+  margin-bottom: 0.28em;
 }}
 
 h3 {{
-  font-size: 9.2pt;
-  margin-top: 0.65em;
-  margin-bottom: 0.2em;
+  font-size: 10pt;
+  margin-top: 0.7em;
+  margin-bottom: 0.22em;
 }}
 
 h4 {{
-  font-size: 8.6pt;
+  font-size: 9.4pt;
   font-style: italic;
-  margin-top: 0.5em;
-  margin-bottom: 0.15em;
+  margin-top: 0.55em;
+  margin-bottom: 0.18em;
 }}
 
 p {{
-  margin: 0 0 0.38em 0;
+  margin: 0 0 0.4em 0;
   text-indent: 0.9em;
 }}
 
@@ -333,26 +333,26 @@ p:first-of-type {{
 }}
 
 ul, ol {{
-  margin: 0.15em 0 0.4em 0;
-  padding-left: 1.1em;
+  margin: 0.15em 0 0.42em 0;
+  padding-left: 1.15em;
 }}
 
 li {{
-  margin-bottom: 0.1em;
+  margin-bottom: 0.12em;
 }}
 
 /* Booktabs Table Styling */
 table {{
   width: 100%;
   border-collapse: collapse;
-  font-size: 7.5pt;
+  font-size: 8.0pt;
   margin: 6px 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }}
 
 th, td {{
-  padding: 2.2px 3.5px;
+  padding: 2.5px 3.5px;
   text-align: center;
 }}
 
@@ -373,7 +373,7 @@ tr:last-child td {{
 
 table + p em {{
   display: block;
-  font-size: 7.3pt;
+  font-size: 7.8pt;
   text-align: center;
   color: #444;
   margin-top: 1px;
@@ -383,7 +383,7 @@ table + p em {{
 /* Code and Formulations */
 code {{
   font-family: "Courier New", Consolas, monospace;
-  font-size: 7.8pt;
+  font-size: 8.4pt;
   background: #f1f5f9;
   padding: 1px 2px;
   border-radius: 2px;
@@ -394,7 +394,7 @@ pre {{
   border: 1px solid #cbd5e1;
   border-radius: 3px;
   padding: 4px;
-  font-size: 7.2pt;
+  font-size: 7.8pt;
   overflow-x: auto;
   margin: 4px 0;
   break-inside: avoid;
@@ -409,7 +409,7 @@ pre {{
 }}
 
 .katex {{
-  font-size: 0.95em !important;
+  font-size: 1.02em !important;
 }}
 
 .full-width-figure {{
@@ -433,11 +433,11 @@ pre {{
 }}
 
 .figure-caption {{
-  font-size: 7.3pt;
+  font-size: 7.8pt;
   color: #333;
   margin-top: 2px;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.25;
 }}
 
 hr {{
