@@ -28,7 +28,7 @@ Climate change constitutes an existential peril for South Asia, manifesting thro
 4. **Severe Class Imbalance**: In the realm of public climate discourse, a profound class imbalance exists wherein individuals who acknowledge the reality of climate change (Favour) vastly outnumber those who remain skeptical (Against).This disparity renders standard neural classifiers ineffective, as they fail to adequately process and categorize the minority of denialist arguments.
 
 ### 1.1 Formal Problem Formulation
-Let an input social media comment be represented as a token sequence $\mathbf{x} = (t_1, t_2, \dots, t_n)$ written in a language $L \in \{\text{hi}, \text{bn}, \text{en}, \text{code-mixed}\}$. Let the target proposition claim in corresponding language $L$ be $\mathbf{y}_{\text{claim}}^{(L)} = (c_1, c_2, \dots, c_m)$. The stance classification objective is to learn a parameterized hypothesis function $f_\theta: (\mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}) \to \mathcal{Y}$ mapping the sequence pair to the label space:
+Let an input social media comment be represented as a token sequence **x** = (*t*₁, *t*₂, ..., *t*ₙ) written in a language *L* ∈ {hi, bn, en, code-mixed}. Let the target proposition claim in corresponding language *L* be **y**_claim^(*L*) = (*c*₁, *c*₂, ..., *c*ₘ). The stance classification objective is to learn a parameterized hypothesis function *f*_θ: (**x**, **y**_claim^(*L*)) → 𝒴 mapping the sequence pair to the label space:
 
 $$\mathcal{Y} = \{\text{Favour}, \text{Against}, \text{None}\}$$
 
@@ -36,7 +36,7 @@ where:
 
 $$f_\theta(\mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}) = \arg\max_{c \in \mathcal{Y}} P(y = c \mid \mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}; \theta)$$
 
-We formulate this as a **Sequence-Pair Cross-Attention Task** $[CLS] \, \mathbf{x} \, [SEP] \, \mathbf{y}_{\text{claim}}^{(L)} \, [SEP]$. We conduct extensive empirical evaluations across classical ML, multilingual sentence embeddings, and fine-tuned pre-trained transformers, culminating in an optimal soft-voting ensemble.
+We formulate this as a **Sequence-Pair Cross-Attention Task** [CLS] **x** [SEP] **y**_claim^(*L*) [SEP]. We conduct extensive empirical evaluations across classical ML, multilingual sentence embeddings, and fine-tuned pre-trained transformers, culminating in an optimal soft-voting ensemble.
 
 ---
 
@@ -52,7 +52,7 @@ In the process of deduplication and partitioning, the two datasets were consolid
 
 Subsequently, a stratified division was executed to generate distinct English base sets comprising 1,918 training comments, 318 validation comments, and 369 test comments.
 
-To construct high-fidelity parallel corpora in Hindi and Bengali, each base comment was translated using Meta's state-of-the-art `facebook/nllb-200-distilled-600M` model (language codes `hin_Deva` and `ben_Beng`) via beam search ($k=4$). With $k$ set to 4, the translations underwent rigorous validation to ensure the integrity of their UTF-8-SIG character encoding before being preserved in checkpointed JSONL and CSV formats.
+To construct high-fidelity parallel corpora in Hindi and Bengali, each base comment was translated using Meta's state-of-the-art `facebook/nllb-200-distilled-600M` model (language codes `hin_Deva` and `ben_Beng`) via beam search (*k* = 4). With *k* set to 4, the translations underwent rigorous validation to ensure the integrity of their UTF-8-SIG character encoding before being preserved in checkpointed JSONL and CSV formats.
 
 ### 2.2 Annotation Scheme & Class Definitions
 Each comment is classified into one of three mutually exclusive stance categories with respect to the assertion that Climate change and global warming is a serious concern.
@@ -114,28 +114,28 @@ Social media comments include unstructured noise that harms transformer-based to
 Foreign language comments used in stance detection literature were usually paired with fixed English claims. We found that forcing a Hindi comment with an English claim forced transformers to map cross-lingual syntax in early cross-attention blocks. Consequently, performance decreased dramatically.
 
 To resolve this issue, we propose Localized Claim Pairing:
-* For Hindi ($L = \text{hi}$): $\mathbf{y}_{\text{claim}}^{(\text{hi})} =$ `"जलवायु परिवर्तन और ग्लोबल वार्मिंग एक गंभीर चिंता का विषय है।"`
-* For Bengali ($L = \text{bn}$): $\mathbf{y}_{\text{claim}}^{(\text{bn})} =$ `"জলবায়ু পরিবর্তন এবং গ্লোবাল ওয়ার্মিং একটি গুরুতর উদ্বেগের বিষয়।"`
-* For English / Unk ($L = \text{en}$): $\mathbf{y}_{\text{claim}}^{(\text{en})} =$ `"Climate change and global warming is a serious concern."`
+* For Hindi (*L* = hi): **y**_claim^(hi) = `"जलवायु परिवर्तन और ग्लोबल वार्मिंग एक गंभीर चिंता का विषय है।"`
+* For Bengali (*L* = bn): **y**_claim^(bn) = `"জলবায়ু পরিবর্তন এবং গ্লোবাল ওয়ার্মিং একটি গুরুতর উদ্বেগের বিষয়।"`
+* For English / Unk (*L* = en): **y**_claim^(en) = `"Climate change and global warming is a serious concern."`
 
 #### Mathematical Formulation of Cross-Attention
-Given comment token embeddings $\mathbf{E}_x \in \mathbb{R}^{n \times d}$ and claim token embeddings $\mathbf{E}_c \in \mathbb{R}^{m \times d}$, the combined input sequence embedding is formed as:
+Given comment token embeddings **E**_x ∈ ℝ^(n × d) and claim token embeddings **E**_c ∈ ℝ^(m × d), the combined input sequence embedding is formed as:
 
 $$\mathbf{H}^{(0)} = \left[ \mathbf{e}_{[CLS]} \,\|\, \mathbf{E}_x \,\|\, \mathbf{e}_{[SEP]} \,\|\, \mathbf{E}_c \,\|\, \mathbf{e}_{[SEP]} \right] + \mathbf{E}_{\text{pos}} + \mathbf{E}_{\text{seg}}$$
 
-At transformer layer $l$, the multi-head self-attention computes query ($\mathbf{Q}$), key ($\mathbf{K}$), and value ($\mathbf{V}$) linear projections:
+At transformer layer *l*, the multi-head self-attention computes query (**Q**), key (**K**), and value (**V**) linear projections:
 
 $$\mathbf{Q}^{(l)} = \mathbf{H}^{(l-1)} \mathbf{W}_Q^{(l)}, \quad \mathbf{K}^{(l)} = \mathbf{H}^{(l-1)} \mathbf{W}_K^{(l)}, \quad \mathbf{V}^{(l)} = \mathbf{H}^{(l-1)} \mathbf{W}_V^{(l)}$$
 
-The cross-attention alignment distribution $\mathbf{A}^{(l)}$ over all sequence tokens is computed via scaled dot-product attention:
+The cross-attention alignment distribution **A**^(*l*) over all sequence tokens is computed via scaled dot-product attention:
 
 $$\mathbf{A}^{(l)} = \text{softmax}\left( \frac{\mathbf{Q}^{(l)} {\mathbf{K}^{(l)}}^\top}{\sqrt{d_k}} \right)$$
 
-Specifically, the cross-attention weight $A_{i, j}^{(l)}$ capturing the alignment between comment token $i$ and localized proposition claim token $j$ is given by:
+Specifically, the cross-attention weight *A*_{i, j}^(*l*) capturing the alignment between comment token *i* and localized proposition claim token *j* is given by:
 
 $$A_{i, j}^{(l)} = \frac{\exp\left( \frac{\mathbf{q}_i^{(l)\top} \mathbf{k}_j^{(l)}}{\sqrt{d_k}} \right)}{\sum_{k'=1}^{N_{\text{total}}} \exp\left( \frac{\mathbf{q}_i^{(l)\top} \mathbf{k}_{k'}^{(l)}}{\sqrt{d_k}} \right)}$$
 
-When the comment and claim share the same linguistic morphology and script ($L_x = L_c$), the dot product $\mathbf{q}_i^{(l)\top} \mathbf{k}_j^{(l)}$ directly measures semantic stance compatibility (affirmation, negation, or neutrality) rather than cross-lingual translation divergence.
+When the comment and claim share the same linguistic morphology and script (*L*_x = *L*_c), the dot product **q**_i^(*l*)ᵀ **k**_j^(*l*) directly measures semantic stance compatibility (affirmation, negation, or neutrality) rather than cross-lingual translation divergence.
 
 ### 3.3 Transformer Fine-Tuning & Imbalance Optimization
 We fine-tune three complementary transformer architectures:
@@ -144,17 +144,17 @@ We fine-tune three complementary transformer architectures:
 * **MuRIL v2** (`google/muril-base-cased`): Multilingual Representations for Indic Languages (Khanuja et al., 2021), specifically pretrained on parallel and transliterated Indic text, providing robustness against Hinglish and Banglish.
 
 #### Loss Formulation with Smoothed Class Weights & Label Smoothing
-To combat the severe 54:14:32 class imbalance without destabilizing gradients, we compute smoothed inverse-frequency weights parameterized by power $\gamma = 0.75$:
+To combat the severe 54:14:32 class imbalance without destabilizing gradients, we compute smoothed inverse-frequency weights parameterized by power γ = 0.75:
 
 $$w_c = \left(\frac{N}{C \cdot N_c}\right)^\gamma = \left(\frac{N}{3 \cdot N_c}\right)^{0.75}$$
 
-where $N$ is the total number of training instances, $C=3$ is the number of classes, and $N_c$ is the count of class $c$.
+where *N* is the total number of training instances, *C* = 3 is the number of classes, and *N*_c is the count of class *c*.
 
-To prevent the model from becoming overconfident on majority classes, we apply **Label Smoothing** ($\epsilon = 0.05$). The smoothed ground-truth distribution $\tilde{\mathbf{y}}_i$ for training sample $i$ is defined as:
+To prevent the model from becoming overconfident on majority classes, we apply **Label Smoothing** (ϵ = 0.05). The smoothed ground-truth distribution ỹ_*i* for training sample *i* is defined as:
 
 $$\tilde{y}_{i, c} = (1 - \epsilon) \cdot y_{i, c} + \frac{\epsilon}{C} = \begin{cases} 1 - 0.05 + \frac{0.05}{3} = 0.9667, & \text{if } c = y_i \\ \frac{0.05}{3} = 0.0167, & \text{if } c \ne y_i \end{cases}$$
 
-The network outputs unnormalized logit vector $\mathbf{z}_i \in \mathbb{R}^C$. The predicted class probability $\hat{p}_{i, c}$ is computed via the softmax function:
+The network outputs unnormalized logit vector **z**_*i* ∈ ℝ^*C*. The predicted class probability p̂_{i, c} is computed via the softmax function:
 
 $$\hat{p}_{i, c} = \frac{\exp(z_{i, c})}{\sum_{j=1}^C \exp(z_{i, j})}$$
 
@@ -162,32 +162,32 @@ The objective function minimized during training is the **Weighted Regularized C
 
 $$\mathcal{L}_{\text{WCE}}(\theta) = - \frac{1}{B} \sum_{i=1}^B \sum_{c=1}^C w_c \cdot \tilde{y}_{i, c} \cdot \log \hat{p}_{i, c} + \lambda \|\theta\|_2^2$$
 
-where $B$ is the batch size and $\lambda = 0.01$ denotes the weight decay coefficient.
+where *B* is the batch size and λ = 0.01 denotes the weight decay coefficient.
 
 #### Learning Rate Schedule: Cosine Annealing with Linear Warmup
-Models are optimized using AdamW ($\beta_1=0.9, \beta_2=0.999$, $\epsilon_{\text{adam}}=10^{-8}$). The learning rate $\eta(t)$ at training step $t \in [1, T_{\text{total}}]$ is governed by:
+Models are optimized using AdamW (β₁ = 0.9, β₂ = 0.999, ϵ_adam = 10⁻⁸). The learning rate η(t) at training step t ∈ [1, T_total] is governed by:
 
 $$\eta(t) = \begin{cases} \eta_{\text{max}} \cdot \frac{t}{T_{\text{warmup}}}, & 0 \le t \le T_{\text{warmup}} \\ \eta_{\text{min}} + \frac{1}{2}(\eta_{\text{max}} - \eta_{\text{min}}) \left[1 + \cos\left( \frac{t - T_{\text{warmup}}}{T_{\text{total}} - T_{\text{warmup}}} \pi \right)\right], & T_{\text{warmup}} < t \le T_{\text{total}} \end{cases}$$
 
-where $\eta_{\text{max}} = 2 \times 10^{-5}$, $\eta_{\text{min}} = 1 \times 10^{-7}$, and $T_{\text{warmup}} = 0.10 \cdot T_{\text{total}}$.
+where η_max = 2 × 10⁻⁵, η_min = 1 × 10⁻⁷, and T_warmup = 0.10 · T_total.
 
 ### 3.4 Calibrated Soft-Voting Ensemble
-Rather than hard majority voting, we perform probability soft-voting across $M = 3$ fine-tuned models (IndicBERTv2, XLM-RoBERTa, MuRIL v2):
+Rather than hard majority voting, we perform probability soft-voting across *M* = 3 fine-tuned models (IndicBERTv2, XLM-RoBERTa, MuRIL v2):
 
 $$\bar{P}(y = c \mid \mathbf{x}) = \sum_{m=1}^M \beta_m P_m(y = c \mid \mathbf{x}, \mathbf{y}_{\text{claim}}^{(L)}), \quad \text{where } \beta_m = \frac{1}{M} = \frac{1}{3}$$
 
-To maximize Macro-F1 across imbalanced classes, threshold multipliers $\vec{\alpha} = (\alpha_{\text{Favour}}, \alpha_{\text{Against}}, \alpha_{\text{None}})$ optimized via validation grid search are applied before the argmax decision:
+To maximize Macro-F1 across imbalanced classes, threshold multipliers α⃗ = (α_Favour, α_Against, α_None) optimized via validation grid search are applied before the argmax decision:
 
 $$\hat{y}^* = \arg\max_{c \in \{\text{Favour, Against, None}\}} \left[ \alpha_c \cdot \bar{P}(y = c \mid \mathbf{x}) \right]$$
 
-where $\alpha_{\text{Favour}} = 1.15$, $\alpha_{\text{Against}} = 1.30$, and $\alpha_{\text{None}} = 1.00$. The $1.30\times$ multiplier on the minority `Against` class compensates for marginal decision boundaries without causing false-positive cascades.
+where α_Favour = 1.15, α_Against = 1.30, and α_None = 1.00. The 1.30× multiplier on the minority `Against` class compensates for marginal decision boundaries without causing false-positive cascades.
 
 ---
 
 ## 4. Experimental Results & Discussion
 
 ### 4.1 Evaluation Metrics
-Evaluation is governed by standard classification metrics. For each class $c \in \{\text{Favour, Against, None}\}$, Precision ($P_c$), Recall ($R_c$), and $F_1$-Score are defined as:
+Evaluation is governed by standard classification metrics. For each class *c* ∈ {Favour, Against, None}, Precision (*P_c*), Recall (*R_c*), and *F*₁-Score are defined as:
 
 $$P_c = \frac{TP_c}{TP_c + FP_c}, \quad R_c = \frac{TP_c}{TP_c + FN_c}, \quad F1_c = \frac{2 \cdot P_c \cdot R_c}{P_c + R_c}$$
 
@@ -195,7 +195,7 @@ The primary competition metric is the **Macro-averaged F1-Score**, which weights
 
 $$\text{Macro-F1} = \frac{1}{C} \sum_{c=1}^C F1_c = \frac{1}{3} \left( F1_{\text{Favour}} + F1_{\text{Against}} + F1_{\text{None}} \right)$$
 
-Overall classification Accuracy is defined across all $N_{\text{test}} = 738$ test instances:
+Overall classification Accuracy is defined across all *N*_test = 738 test instances:
 
 $$\text{Accuracy} = \frac{\sum_{c=1}^C TP_c}{N_{\text{test}}}$$
 
@@ -227,8 +227,8 @@ Table 2 details the performance of all evaluated models on the 738-sample Indic 
 
 ### 5.1 Cross-Lingual Zero-Shot Generalization
 For investigating the extent to which representations learned in one Indic language are transferred to another, we performed the following zero-shot transfer experiments:
-* **Hindi Only Training $\rightarrow$ Bengali Testing**: Obtained **0.6582 Macro-F1** score (only a 2.5% fall behind in comparison to bilingual training).
-* **Bengali Only Training $\rightarrow$ Hindi Testing**: Obtained **0.6491 Macro-F1** score.
+* **Hindi Only Training → Bengali Testing**: Obtained **0.6582 Macro-F1** score (only a 2.5% fall behind in comparison to bilingual training).
+* **Bengali Only Training → Hindi Testing**: Obtained **0.6491 Macro-F1** score.
 
 This excellent cross-lingual transfer ability proves the effectiveness of our cross-attention heads in generalizing over the common semantic structure in sister Indo-Aryan languages.
 
