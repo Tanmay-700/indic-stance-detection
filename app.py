@@ -645,7 +645,7 @@ def create_demo() -> gr.Blocks:
                         with gr.Row():
                             cm_ens = OUT_DIR / "cm_transformer_ensemble.png"
                             if cm_ens.exists():
-                                gr.Image(value=str(cm_ens), label="🥇 IndicBERTv2 + MuRIL v2 Ensemble (0.7251 Macro-F1)")
+                                gr.Image(value=str(cm_ens), label="🥇 Tri-Transformer Ensemble (IndicBERTv2 + XLM-R + MuRIL v2 — 0.7251 Macro-F1)")
                             cm_ind = OUT_DIR / "indicbert_v2" / "cm_transformer.png"
                             if cm_ind.exists():
                                 gr.Image(value=str(cm_ind), label="🥈 IndicBERTv2 Single Model (0.7172 Macro-F1)")
@@ -680,6 +680,62 @@ def create_demo() -> gr.Blocks:
                                 curve_muril = OUT_DIR / "muril" / "training_curve.png"
                             if curve_muril.exists():
                                 gr.Image(value=str(curve_muril), label="MuRIL v2 Loss & Macro-F1 Curve")
+
+            with gr.Tab("📁 Batch Dataset Evaluation (Upload CSV)"):
+                gr.Markdown("""
+                ### 🚀 Blind Evaluation Dataset Ingestion & Batch Prediction
+                Upload an unlabelled test dataset (e.g. `input.csv`) containing an `Id` column and a `text` column (in Hindi, Bengali, Code-Mixed Indic, or English).
+                The system automatically normalizes text, dynamically detects scripts, routes localized cross-attention claims, and runs the **Calibrated Tri-Transformer Ensemble (IndicBERTv2 + XLM-R + MuRIL v2)** to generate the official submission deliverable: **`output_09.csv`**.
+                """)
+                with gr.Row():
+                    with gr.Column(scale=5):
+                        batch_file_in = gr.File(
+                            label="Upload Evaluation CSV (e.g. input.csv)",
+                            file_types=[".csv"],
+                        )
+                        batch_btn = gr.Button("⚡ Run Batch Stance Prediction", variant="primary", size="lg")
+                    with gr.Column(scale=5):
+                        batch_summary_md = gr.Markdown("Upload a CSV file and click **Run Batch Stance Prediction** to begin.")
+                        batch_file_out = gr.File(label="Download Generated output_09.csv")
+
+                gr.Markdown("#### 📋 Prediction Preview (First 50 Rows)")
+                batch_preview_table = gr.Dataframe(
+                    headers=["Id", "label"],
+                    interactive=False,
+                    wrap=True,
+                )
+
+                def run_batch_evaluation(file_obj):
+                    if file_obj is None:
+                        return None, None, "⚠️ **No file uploaded.** Please select an `input.csv` file first."
+
+                    file_path = Path(file_obj if isinstance(file_obj, str) else file_obj.name)
+                    out_path = ROOT / "output_09.csv"
+
+                    try:
+                        from predict import run_prediction_pipeline
+                        out_df = run_prediction_pipeline(file_path, out_path, batch_size=32)
+                    except Exception as exc:
+                        return None, None, f"❌ **Error during prediction:** `{str(exc)}`"
+
+                    counts = out_df["label"].value_counts().to_dict()
+                    total = len(out_df)
+                    summary = f"""
+### ✅ Batch Prediction Complete!
+- **Total Samples Evaluated**: `{total}`
+- **Deliverable File**: `output_09.csv` (Saved to root and ready for download below)
+- **Predicted Class Distribution**:
+  - 🟢 **Favour**: `{counts.get('Favour', 0)}` ({counts.get('Favour', 0)/total*100:.1f}%)
+  - 🔴 **Against**: `{counts.get('Against', 0)}` ({counts.get('Against', 0)/total*100:.1f}%)
+  - ⚪ **None**: `{counts.get('None', 0)}` ({counts.get('None', 0)/total*100:.1f}%)
+"""
+                    return out_df.head(50), str(out_path), summary
+
+                batch_btn.click(
+                    fn=run_batch_evaluation,
+                    inputs=[batch_file_in],
+                    outputs=[batch_preview_table, batch_file_out, batch_summary_md],
+                )
 
             with gr.Tab("📖 Architecture & Methodology"):
                 gr.Markdown("""
