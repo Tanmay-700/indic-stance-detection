@@ -165,9 +165,13 @@ $$\mathcal{L}_{\text{WCE}}(\theta) = - \frac{1}{B} \sum_{i=1}^B \sum_{c=1}^C w_c
 where *B* is the batch size and λ = 0.01 denotes the weight decay coefficient.
 
 #### Learning Rate Schedule: Cosine Annealing with Linear Warmup
-Models are optimized using AdamW (β₁ = 0.9, β₂ = 0.999, ϵ_adam = 10⁻⁸). The learning rate η(t) at training step t ∈ [1, T_total] is governed by:
+Models are optimized using AdamW (β₁ = 0.9, β₂ = 0.999, ϵ = 10⁻⁸). The learning rate η(t) across training steps t ∈ [1, T_total] is governed by:
 
-$$\eta(t) = \begin{cases} \eta_{\text{max}} \cdot \frac{t}{T_{\text{warmup}}}, & 0 \le t \le T_{\text{warmup}} \\ \eta_{\text{min}} + \frac{1}{2}(\eta_{\text{max}} - \eta_{\text{min}}) \left[1 + \cos\left( \frac{t - T_{\text{warmup}}}{T_{\text{total}} - T_{\text{warmup}}} \pi \right)\right], & T_{\text{warmup}} < t \le T_{\text{total}} \end{cases}$$
+During linear warmup (*t* ≤ *T*_warmup):
+$$\eta(t) = \eta_{\text{max}} \cdot \frac{t}{T_{\text{warmup}}}$$
+
+During cosine decay (*t* > *T*_warmup):
+$$\eta(t) = \eta_{\text{min}} + \frac{\eta_{\text{max}} - \eta_{\text{min}}}{2} \left[1 + \cos\left( \frac{t - T_{\text{warmup}}}{T_{\text{total}} - T_{\text{warmup}}} \pi \right)\right]$$
 
 where η_max = 2 × 10⁻⁵, η_min = 1 × 10⁻⁷, and T_warmup = 0.10 · T_total.
 

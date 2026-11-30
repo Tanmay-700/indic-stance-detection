@@ -59,6 +59,10 @@ def main():
         "(`outputs/cm_transformer_ensemble.png`)",
         f"(Figure 2 and Figure 3)\n\n{cm_html}\n"
     )
+    md_text = md_text.replace(
+        "Models are optimized using AdamW (β₁ = 0.9, β₂ = 0.999, ϵ = 10⁻⁸). The learning rate η(t) across training steps t ∈ [1, T_total] is governed by:",
+        'Models are optimized using AdamW <span style="white-space: nowrap;">(&beta;<sub>1</sub> = 0.9, &beta;<sub>2</sub> = 0.999, &epsilon; = 10<sup>&minus;8</sup>)</span>. The learning rate &eta;(<i>t</i>) across training steps <span style="white-space: nowrap;"><i>t</i> &isin; [1, <i>T</i><sub>total</sub>]</span> is governed by:'
+    )
 
     # Protect block math $$ ... $$
     block_math = []
@@ -85,7 +89,9 @@ def main():
     # Restore math
     for i, b in enumerate(block_math):
         inner = b.strip()[2:-2].strip()
-        html_body = html_body.replace(f"%%%BLOCK_MATH_{i}%%%", f'<div class="katex-equation-block">$$\n{inner}\n$$</div>')
+        is_cases = r"\begin{cases}" in inner or len(inner) > 80
+        cls = "katex-equation-block compact-cases" if is_cases else "katex-equation-block"
+        html_body = html_body.replace(f"%%%BLOCK_MATH_{i}%%%", f'<div class="{cls}">$$\n{inner}\n$$</div>')
 
     for i, inl in enumerate(inline_math):
         html_body = html_body.replace(f"%%%INLINE_MATH_{i}%%%", inl)
@@ -402,14 +408,19 @@ pre {{
 
 .katex-equation-block {{
   text-align: center;
-  margin: 3.5px 0;
-  padding: 1.5px 0;
+  margin: 3px 0;
+  padding: 1px 0;
+  max-width: 100%;
   break-inside: avoid;
   page-break-inside: avoid;
 }}
 
 .katex {{
-  font-size: 1.02em !important;
+  font-size: 0.90em !important;
+}}
+
+.compact-cases .katex {{
+  font-size: 0.76em !important;
 }}
 
 .full-width-figure {{
