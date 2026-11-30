@@ -44,11 +44,10 @@ def get_inference_models(out_dir: Path = OUT_DIR) -> list[tuple[object, object, 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[predict.py] Using device: {device}")
 
-    # Priority checkpoints to load for ensemble
+    # Priority checkpoints to load for ensemble: IndicBERTv2 + XLM-RoBERTa
     checkpoints = [
         ("IndicBERTv2", out_dir / "indicbert_v2" / "best_checkpoint"),
         ("XLM-RoBERTa", out_dir / "xlmr" / "best_checkpoint"),
-        ("MuRIL v2", out_dir / "muril_v2" / "best_checkpoint"),
     ]
 
     loaded = []

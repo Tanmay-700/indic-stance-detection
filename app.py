@@ -237,18 +237,25 @@ def find_transformer_checkpoint(out_dir: Path = OUT_DIR) -> tuple[str, Path] | N
 def get_available_models(out_dir: Path = OUT_DIR, model_dir: Path = MODEL_DIR) -> dict[str, tuple[str, str | Path]]:
     """Discover all runnable models (fine-tuned Transformers + local baselines)."""
     available: dict[str, tuple[str, str | Path]] = {}
-    tr_ckpts: list[tuple[str, Path]] = []
+
+    # Dual-Transformer Ensemble (IndicBERTv2 + XLM-RoBERTa)
+    dual_ckpts = [
+        ckpt for tag, ckpt in [
+            ("indicbert_v2", out_dir / "indicbert_v2" / "best_checkpoint"),
+            ("xlmr", out_dir / "xlmr" / "best_checkpoint"),
+        ]
+        if ckpt.exists() and (ckpt / "config.json").exists()
+    ]
+    if len(dual_ckpts) == 2:
+        available["Dual-Transformer Ensemble (IndicBERTv2 + XLM-R)"] = (
+            "transformer_ensemble",
+            dual_ckpts,
+        )
+
     for label, tag in TRANSFORMER_SPECS:
         ckpt = out_dir / tag / "best_checkpoint"
         if ckpt.exists() and (ckpt / "config.json").exists():
             available[label] = ("transformer", ckpt)
-            tr_ckpts.append((label, ckpt))
-
-    if len(tr_ckpts) >= 2:
-        available["Fine-Tuned Transformer Ensemble (Top: 0.7251+ F1)"] = (
-            "transformer_ensemble",
-            [p for _, p in tr_ckpts],
-        )
 
     has_lr = (model_dir / "tfidf_logreg.joblib").exists()
     has_emb = (model_dir / "multilingual_minilm_logreg.joblib").exists()
@@ -685,7 +692,7 @@ def create_demo() -> gr.Blocks:
                 gr.Markdown("""
                 ### 🚀 Blind Evaluation Dataset Ingestion & Batch Prediction
                 Upload an unlabelled test dataset (e.g. `input.csv`) containing an `Id` column and a `text` column (in Hindi, Bengali, Code-Mixed Indic, or English).
-                The system automatically normalizes text, dynamically detects scripts, routes localized cross-attention claims, and runs the **Calibrated Tri-Transformer Ensemble (IndicBERTv2 + XLM-R + MuRIL v2)** to generate the official submission deliverable: **`output_09.csv`**.
+                The system automatically normalizes text, dynamically detects scripts, routes localized cross-attention claims, and runs the **Dual-Transformer Ensemble (IndicBERTv2 + XLM-RoBERTa)** to generate the official submission deliverable: **`output_09.csv`**.
                 """)
                 with gr.Row():
                     with gr.Column(scale=5):
