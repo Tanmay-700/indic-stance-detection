@@ -96,6 +96,14 @@ def main():
     for i, inl in enumerate(inline_math):
         html_body = html_body.replace(f"%%%INLINE_MATH_{i}%%%", inl)
 
+    # Wrap Table 2 as full-width element spanning both columns
+    html_body = re.sub(
+        r"(<table>\s*<thead>\s*<tr>\s*<th[^>]*>Model Architecture</th>.*?</table>\s*<p><em>Table 2:[^<]*</em></p>)",
+        r'<div class="full-width-table">\1</div>',
+        html_body,
+        flags=re.DOTALL
+    )
+
     # Parse Title and Abstract to structure into IEEE / ACL header
     header_html = """
     <div class="paper-header">
@@ -129,16 +137,14 @@ def main():
     """
 
     abs_pos = html_body.find("<h2>Abstract</h2>")
-    if abs_pos != -1:
-        intro_pos = html_body.find("<h2>1. Introduction</h2>")
-        if intro_pos != -1:
-            abs_content = html_body[abs_pos:intro_pos]
-            rest_content = html_body[intro_pos:]
-        else:
-            abs_content = html_body[abs_pos:abs_pos+1500]
-            rest_content = html_body[abs_pos+1500:]
+    intro_match = re.search(r"<h2>1\.\s*Introduction</h2>", html_body, re.IGNORECASE)
+    if abs_pos != -1 and intro_match:
+        intro_pos = intro_match.start()
+        abs_content = html_body[abs_pos:intro_pos]
+        rest_content = html_body[intro_pos:]
 
-        abs_content = abs_content.replace("<hr />", "")
+        abs_content = re.sub(r"<h2>Abstract</h2>\s*<p>", r'<p><span class="abstract-heading">Abstract</span>&mdash;', abs_content)
+        abs_content = abs_content.replace("<hr />", "").strip()
         formatted_header = f"""
         {header_html}
         <div class="abstract-box">
@@ -279,19 +285,22 @@ h1, h2, h3, h4 {{
 .abstract-box {{
   background: #fdfdfe;
   border-left: 2.5px solid #2563eb;
-  padding: 6px 12px;
-  margin: 6px 10px 5px 10px;
+  padding: 5px 12px;
+  margin: 5px 10px 4px 10px;
   text-align: justify;
-  font-size: 9.0pt;
-  line-height: 1.33;
+  font-size: 8.9pt;
+  line-height: 1.32;
 }}
 
-.abstract-box h2 {{
-  font-size: 10pt;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 0 0 2px 0;
+.abstract-heading {{
+  font-weight: bold;
+  font-style: italic;
+  font-size: 8.9pt;
+  letter-spacing: 0.3px;
+}}
+
+.abstract-box p {{
+  margin: 2px 0;
 }}
 
 .header-divider {{
@@ -430,17 +439,65 @@ pre {{
   break-inside: avoid;
 }}
 
-.figures-row {{
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 6px 0;
+.full-width-table {{
+  column-span: all;
+  margin: 8px auto 6px auto;
+  padding: 2px 0;
   break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+  width: 100%;
+}}
+
+.full-width-table table {{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.0pt;
+  margin: 0 auto;
+}}
+
+.full-width-table th, .full-width-table td {{
+  padding: 3.5px 5px;
+  border-top: 0.5px solid #cbd5e1;
+  border-bottom: 0.5px solid #cbd5e1;
+}}
+
+.full-width-table th {{
+  border-top: 1.2px solid #000;
+  border-bottom: 1.2px solid #000;
+  background-color: #f8fafc;
+}}
+
+.full-width-table p em {{
+  display: block;
+  font-size: 7.8pt;
+  text-align: center;
+  color: #444;
+  margin-top: 3px;
+  margin-bottom: 4px;
+}}
+
+.figures-row {{
+  column-span: all;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px auto;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  max-width: 98%;
 }}
 
 .figure-half {{
   flex: 1;
   text-align: center;
+  max-width: 320px;
+}}
+
+.figure-half img {{
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
 }}
 
 .figure-caption {{
