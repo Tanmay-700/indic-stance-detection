@@ -692,10 +692,20 @@ def create_demo() -> gr.Blocks:
                 gr.Markdown("""
                 ### 🚀 Blind Evaluation Dataset Ingestion & Batch Prediction
                 Upload an unlabelled test dataset (e.g. `input.csv`) containing an `Id` column and a `text` column (in Hindi, Bengali, Code-Mixed Indic, or English).
-                The system automatically normalizes text, dynamically detects scripts, routes localized cross-attention claims, and runs the **Dual-Transformer Ensemble (IndicBERTv2 + XLM-RoBERTa)** to generate the official submission deliverable: **`output_09.csv`**.
+                The system automatically normalizes text, dynamically detects scripts, routes localized cross-attention claims, and runs the selected model (or Dual-Transformer Ensemble) to generate the official submission deliverable: **`output_09.csv`**.
                 """)
                 with gr.Row():
                     with gr.Column(scale=5):
+                        batch_model_dd = gr.Dropdown(
+                            choices=[
+                                "Dual-Transformer Ensemble (IndicBERTv2 + XLM-R)",
+                                "XLM-RoBERTa (xlm-roberta-base)",
+                                "IndicBERTv2 (ai4bharat/IndicBERTv2-MLM-only)",
+                            ],
+                            value="XLM-RoBERTa (xlm-roberta-base)",
+                            label="Select Model for Dataset Evaluation",
+                            info="Choose XLM-RoBERTa, IndicBERTv2, or the Dual-Transformer Ensemble.",
+                        )
                         batch_file_in = gr.File(
                             label="Upload Evaluation CSV (e.g. input.csv)",
                             file_types=[".csv"],
@@ -712,23 +722,24 @@ def create_demo() -> gr.Blocks:
                     wrap=True,
                 )
 
-                def run_batch_evaluation(file_obj):
+                def run_batch_evaluation(model_choice_str, file_obj):
                     if file_obj is None:
                         return None, None, "⚠️ **No file uploaded.** Please select an `input.csv` file first."
 
                     file_path = Path(file_obj if isinstance(file_obj, str) else file_obj.name)
                     out_path = ROOT / "output_09.csv"
 
+                    m_code = "xlmr" if "XLM" in str(model_choice_str) else ("indicbert_v2" if "IndicBERT" in str(model_choice_str) else "ensemble")
                     try:
                         from predict import run_prediction_pipeline
-                        out_df = run_prediction_pipeline(file_path, out_path, batch_size=32)
+                        out_df = run_prediction_pipeline(file_path, out_path, model_name=m_code, batch_size=32)
                     except Exception as exc:
                         return None, None, f"❌ **Error during prediction:** `{str(exc)}`"
 
                     counts = out_df["label"].value_counts().to_dict()
                     total = len(out_df)
                     summary = f"""
-### ✅ Batch Prediction Complete!
+### ✅ Batch Prediction Complete using `{model_choice_str}`!
 - **Total Samples Evaluated**: `{total}`
 - **Deliverable File**: `output_09.csv` (Saved to root and ready for download below)
 - **Predicted Class Distribution**:
@@ -740,7 +751,7 @@ def create_demo() -> gr.Blocks:
 
                 batch_btn.click(
                     fn=run_batch_evaluation,
-                    inputs=[batch_file_in],
+                    inputs=[batch_model_dd, batch_file_in],
                     outputs=[batch_preview_table, batch_file_out, batch_summary_md],
                 )
 

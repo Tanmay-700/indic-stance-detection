@@ -37,18 +37,24 @@ from src.train_transformer import ID2LABEL, get_claim_for_lang
 OUT_DIR = ROOT / "outputs"
 
 
-def get_inference_models(out_dir: Path = OUT_DIR) -> list[tuple[object, object, str]]:
-    """Load top available transformer models (IndicBERTv2, XLM-RoBERTa, MuRIL v2) into memory."""
+def get_inference_models(model_name: str = "ensemble", out_dir: Path = OUT_DIR) -> list[tuple[object, object, str]]:
+    """Load top available transformer models into memory."""
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[predict.py] Using device: {device}")
 
-    # Priority checkpoints to load for ensemble: IndicBERTv2 + XLM-RoBERTa
-    checkpoints = [
-        ("IndicBERTv2", out_dir / "indicbert_v2" / "best_checkpoint"),
-        ("XLM-RoBERTa", out_dir / "xlmr" / "best_checkpoint"),
-    ]
+    m_lower = model_name.lower()
+    if "xlm" in m_lower:
+        checkpoints = [("XLM-RoBERTa", out_dir / "xlmr" / "best_checkpoint")]
+    elif "indicbert" in m_lower:
+        checkpoints = [("IndicBERTv2", out_dir / "indicbert_v2" / "best_checkpoint")]
+    else:
+        # Priority checkpoints to load for ensemble: IndicBERTv2 + XLM-RoBERTa
+        checkpoints = [
+            ("IndicBERTv2", out_dir / "indicbert_v2" / "best_checkpoint"),
+            ("XLM-RoBERTa", out_dir / "xlmr" / "best_checkpoint"),
+        ]
 
     loaded = []
     for name, ckpt in checkpoints:
@@ -61,7 +67,7 @@ def get_inference_models(out_dir: Path = OUT_DIR) -> list[tuple[object, object, 
     if not loaded:
         raise FileNotFoundError(
             f"No fine-tuned checkpoints found in {out_dir}. Expected at least one of "
-            f"[indicbert_v2, xlmr, muril_v2]/best_checkpoint/."
+            f"[indicbert_v2, xlmr]/best_checkpoint/."
         )
 
     print(f"[predict.py] Successfully loaded {len(loaded)} model(s) for inference.")
@@ -122,6 +128,7 @@ def predict_batch_probabilities(
 def run_prediction_pipeline(
     input_path: Path,
     output_path: Path,
+    model_name: str = "ensemble",
     batch_size: int = 32,
 ) -> pd.DataFrame:
     """Read input.csv, predict labels, and save exact output_<group_id>.csv."""
@@ -153,10 +160,10 @@ def run_prediction_pipeline(
     raw_texts = df[text_col].astype(str).tolist()
 
     # Load models
-    loaded_models = get_inference_models()
+    loaded_models = get_inference_models(model_name=model_name)
 
     # Predict
-    print(f"[predict.py] Generating predictions for {len(raw_texts)} samples...")
+    print(f"[predict.py] Generating predictions for {len(raw_texts)} samples using {model_name}...")
     probs = predict_batch_probabilities(raw_texts, loaded_models, batch_size=batch_size)
     best_indices = np.argmax(probs, axis=1)
     predicted_labels = [LABEL_ORDER[idx] for idx in best_indices]
@@ -187,6 +194,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate stance predictions for final evaluation dataset.")
     parser.add_argument("--input", type=str, default="input.csv", help="Path to input.csv (default: input.csv)")
     parser.add_argument("--output", type=str, default=None, help="Path to output_<group_id>.csv")
+    parser.add_argument("--model", type=str, default="ensemble", choices=["ensemble", "xlmr", "indicbert_v2"], help="Model to run: ensemble, xlmr, or indicbert_v2 (default: ensemble)")
     parser.add_argument("--group-id", type=str, default="09", help="Group identifier (default: 09)")
     parser.add_argument("--batch-size", type=int, default=32, help="Inference batch size (default: 32)")
     args = parser.parse_args()
@@ -197,7 +205,7 @@ def main() -> None:
     else:
         output_p = Path(f"output_{args.group_id}.csv")
 
-    run_prediction_pipeline(input_p, output_p, batch_size=args.batch_size)
+    run_prediction_pipeline(input_p, output_p, model_name=args.model, batch_size=args.batch_size)
 
 
 if __name__ == "__main__":
